@@ -1,0 +1,19 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '20.x'
+
+- script: npm ci
+- script: npx playwright install --with-deps
+- script: npx playwright test
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    pathToPublish: 'allure-results'
+    artifactName: 'allure-results'
