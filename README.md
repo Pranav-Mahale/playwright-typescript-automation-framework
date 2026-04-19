@@ -118,10 +118,34 @@ npm run test:headed
 npm run test:ui
 ```
 
-### Generate and open the report
+### RUN SPECIFIC TEST
 
 ```bash
-npm run report
+npx playwright test tests/ui/login.spec.ts
+```
+
+### RUN SPECIFIC TEST
+
+```bash
+npx playwright test tests/ui/login.spec.ts
+```
+
+### RUN DATA-DRIVEN TESTS   
+
+```bash
+npx playwright test tests/data-driven/
+```
+
+### RUN API TESTS ONLY 
+
+```bash
+npx playwright test tests/api/
+```
+
+### RUN UI TESTS ONLY 
+
+```bash
+npx playwright test tests/ui/
 ```
 
 ### Run the k6 performance script
@@ -162,6 +186,18 @@ docker-compose up --build
 
 ```bash
 docker-compose run k6
+```
+
+### DEBUG MODE (VERY IMPORTANT)
+
+```bash
+npx playwright test --debug
+```
+
+### TRACE VIEWER
+
+```bash
+npx playwright show-trace trace.zip
 ```
 
 ## Conventions
